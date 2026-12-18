@@ -1,26 +1,16 @@
-import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
+/** Thin page-progress bar. Driven by a motion value, so it never re-renders React. */
 const ScrollProgress = () => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      const current = window.scrollY;
-      setProgress(total > 0 ? (current / total) * 100 : 0);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   return (
-    <div className="fixed top-0 left-0 w-full h-0.5 z-[60]">
-      <div
-        className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-150 ease-out"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+    <motion.div
+      aria-hidden
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-primary via-accent to-primary"
+      style={{ scaleX }}
+    />
   );
 };
 

@@ -1,83 +1,44 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+// NOTE: This section is currently disabled in src/pages/Index.tsx.
+// It has been restyled to match the rest of the site so it can be re-enabled
+// at any time by uncommenting <Certifications /> there (and the nav item in
+// src/data/portfolio.ts if you want a link to it).
 import { Award, BookOpen } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import Reveal from "./fx/Reveal";
 
 const certs = [
-  {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    icon: Award,
-    status: "Completed",
-  },
-  {
-    title: "Linux System Administration",
-    issuer: "Linux Foundation",
-    icon: Award,
-    status: "Completed",
-  },
-  {
-    title: "Kubernetes for Developers",
-    issuer: "CNCF / Udemy",
-    icon: BookOpen,
-    status: "In Progress",
-  },
-  {
-    title: "HashiCorp Terraform Associate",
-    issuer: "HashiCorp",
-    icon: BookOpen,
-    status: "In Progress",
-  },
+  { title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", icon: Award, status: "Completed" },
+  { title: "Linux System Administration", issuer: "Linux Foundation", icon: Award, status: "Completed" },
+  { title: "Kubernetes for Developers", issuer: "CNCF / Udemy", icon: BookOpen, status: "In Progress" },
+  { title: "HashiCorp Terraform Associate", issuer: "HashiCorp", icon: BookOpen, status: "In Progress" },
 ];
 
-const Certifications = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section id="certifications" className="section-padding relative z-10">
-      <div className="max-w-6xl mx-auto" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="text-xs font-mono text-primary tracking-widest mb-2">// CERTIFICATIONS</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-12">
-            Always <span className="gradient-text">Learning</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 gap-5">
-          {certs.map((cert, i) => (
-            <motion.div
-              key={cert.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 * i }}
-              className="glass-card hover-glow p-5 flex items-start gap-4"
+const Certifications = () => (
+  <section id="certifications" className="section">
+    <div className="container-x">
+      <SectionHeading path="~/certifications" title="Always learning" className="mb-14" />
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {certs.map((cert, i) => (
+          <Reveal as="li" key={cert.title} delay={0.07 * i} className="glass flex items-start gap-4 rounded-2xl p-6">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <cert.icon className="h-5 w-5" />
+            </span>
+            <div className="flex-1">
+              <h3 className="font-semibold text-foreground stretch-semi">{cert.title}</h3>
+              <p className="mt-0.5 text-sm text-muted-foreground">{cert.issuer}</p>
+            </div>
+            <span
+              className={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[11px] ${
+                cert.status === "Completed" ? "bg-primary/10 text-primary" : "bg-pending/10 text-pending"
+              }`}
             >
-              <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
-                <cert.icon className="w-5 h-5" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-sm">{cert.title}</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
-              </div>
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded-full shrink-0 ${
-                  cert.status === "Completed"
-                    ? "bg-primary/10 text-primary"
-                    : "bg-accent/10 text-accent"
-                }`}
-              >
-                {cert.status}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+              {cert.status}
+            </span>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Certifications;

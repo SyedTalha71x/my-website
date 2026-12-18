@@ -9,11 +9,12 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
+    <div className="flex min-h-screen items-center justify-center bg-background px-6">
+      <div className="max-w-md">
+        <p className="font-mono text-sm text-primary">$ curl -I {location.pathname}</p>
+        <h1 className="display mt-4 text-[clamp(4rem,18vw,9rem)] text-foreground">404</h1>
+        <p className="mt-4 text-lg text-muted-foreground">This page doesn't exist. It may have moved, or the link has a typo.</p>
+        <a href="/" className="btn btn-primary mt-8">
           Return to Home
         </a>
       </div>

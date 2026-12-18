@@ -1,79 +1,36 @@
-import { useEffect, useRef } from "react";
+/**
+ * Fixed, site-wide atmosphere: a faint engineering grid, two slowly drifting
+ * light fields and film grain. Pure CSS (no per-frame JS) so it costs almost
+ * nothing while scrolling.
+ */
+const NOISE =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>\")";
 
-const AnimatedBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-    let time = 0;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      time += 0.002;
-
-      const gridSize = 60;
-      const offsetY = (time * 40) % gridSize;
-
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.04)";
-      ctx.lineWidth = 1;
-
-      for (let x = 0; x < canvas.width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-
-      for (let y = -gridSize + offsetY; y < canvas.height + gridSize; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-
-      // Floating dots at intersections
-      for (let x = 0; x < canvas.width; x += gridSize) {
-        for (let y = -gridSize + offsetY; y < canvas.height + gridSize; y += gridSize) {
-          const pulse = Math.sin(time * 2 + x * 0.01 + y * 0.01) * 0.5 + 0.5;
-          ctx.fillStyle = `rgba(45, 212, 191, ${0.03 + pulse * 0.06})`;
-          ctx.beginPath();
-          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      animationId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.8 }}
+const AnimatedBackground = () => (
+  <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    {/* Grid */}
+    <div
+      className="absolute inset-0 opacity-[0.35]"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, rgb(138 151 168 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(138 151 168 / 0.07) 1px, transparent 1px)",
+        backgroundSize: "72px 72px",
+        maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%)",
+        WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%)",
+      }}
     />
-  );
-};
+    {/* Light fields */}
+    <div
+      className="absolute -top-[20%] -left-[10%] h-[70vmax] w-[70vmax] rounded-full opacity-[0.16] blur-[110px] animate-drift"
+      style={{ background: "radial-gradient(circle, #2dd4bf 0%, transparent 65%)" }}
+    />
+    <div
+      className="absolute -bottom-[30%] -right-[15%] h-[75vmax] w-[75vmax] rounded-full opacity-[0.14] blur-[120px] animate-drift"
+      style={{ background: "radial-gradient(circle, #6e8bff 0%, transparent 65%)", animationDelay: "-11s" }}
+    />
+    {/* Grain */}
+    <div className="absolute inset-0 opacity-[0.05] mix-blend-overlay" style={{ backgroundImage: NOISE }} />
+  </div>
+);
 
 export default AnimatedBackground;

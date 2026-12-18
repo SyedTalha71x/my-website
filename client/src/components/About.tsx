@@ -1,87 +1,75 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import {  GitBranch, Cpu, Workflow, Cloud } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import Reveal from "./fx/Reveal";
+import ScrollText from "./fx/ScrollText";
+import CountUp from "./fx/CountUp";
+import { about, highlights, stats } from "../data/portfolio";
 
-const highlights = [
-  { icon: Workflow, label: "Distributed Systems", desc: "Trading platforms & broadcasting systems" },
-  { icon: Cloud, label: "Cloud Infrastructure", desc: "AWS-native architecture" },
-  { icon: GitBranch, label: "CI/CD Automation", desc: "End-to-end pipelines" },
-  { icon: Cpu, label: "Container Orchestration", desc: "Docker & Kubernetes" },
-];
+const About = () => (
+  <section id="about" className="section">
+    <div className="container-x">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading compact path="~/about" title={about.heading} />
+          </div>
+        </div>
 
-const About = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+        <div className="lg:col-span-8">
+          <ScrollText
+            text={about.lede}
+            className="text-balance text-[clamp(1.55rem,3.1vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.02em] text-foreground stretch-semi"
+          />
 
-  return (
-    <section id="about" className="section-padding relative z-10">
-      <div className="max-w-6xl mx-auto" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="text-xs font-mono text-primary tracking-widest mb-2">// MY JOURNEY</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            From <span className="gradient-text">Backend</span> to DevOps
-          </h2>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="space-y-4 text-muted-foreground leading-relaxed"
-          >
-            <p>
-              My journey into tech started as a <span className="text-primary font-medium">Backend Developer</span>, where I spent 1.5 years 
-              building and maintaining distributed systems from high-frequency trading platforms 
-              to real-time broadcasting systems. Working on these large-scale applications gave me 
-              a deep appreciation for system architecture, but also opened my eyes to the challenges 
-              of deployment, scalability, and infrastructure management.
-            </p>
-            <p>
-              That's when I discovered my true passion <span className="text-primary font-medium">DevOps and Cloud Computing</span>. 
-              The idea of automating infrastructure, ensuring zero-downtime deployments, and building 
-              systems that could scale effortlessly fascinated me. I dove deep into AWS, containerization, 
-              and CI/CD pipelines, and haven't looked back since.
-            </p>
-            <p>
-              Today, I'm strategically strengthening my expertise in modern DevOps practices mastering 
-              infrastructure as code, Kubernetes orchestration, and building robust CI/CD strategies. 
-              My backend background gives me a unique edge: I don't just deploy infrastructure, I understand 
-              the applications running on it. I'm on a mission to become a well-rounded DevOps engineer 
-              who can bridge the gap between development and operations seamlessly.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="space-y-4"
-          >
-            {highlights.map((item) => (
-              <div
-                key={item.label}
-                className="glass-card hover-glow p-5 flex items-start gap-4"
-              >
-                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
-                  <item.icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground text-sm">{item.label}</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                </div>
-              </div>
+          <div className="mt-12 grid gap-6 text-muted-foreground md:grid-cols-2 md:gap-10">
+            {about.paragraphs.map((p, i) => (
+              <Reveal key={i} delay={i * 0.08} as="p" className={`text-pretty leading-relaxed ${i === 2 ? "md:col-span-2" : ""}`}>
+                {p}
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
+
+          <ul className="mt-14 grid overflow-hidden rounded-2xl border border-white/[0.07] sm:grid-cols-2">
+            {highlights.map((item, i) => (
+              <Reveal
+                as="li"
+                key={item.label}
+                delay={i * 0.07}
+                className="group flex items-start gap-4 border-white/[0.07] p-6 transition-colors duration-500 hover:bg-white/[0.025] max-sm:border-b max-sm:last:border-b-0 sm:[&:nth-child(-n+2)]:border-b sm:[&:nth-child(odd)]:border-r"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-foreground stretch-semi">{item.label}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <dl className="mt-20 grid grid-cols-2 gap-y-10 border-t border-white/[0.07] pt-10 lg:mt-28 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.08} className="pr-6 lg:border-l lg:border-white/[0.07] lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+            <dt className="sr-only">{s.label}</dt>
+            <dd>
+              <CountUp
+                value={s.value}
+                decimals={s.decimals}
+                prefix={s.prefix}
+                suffix={s.suffix}
+                className="display block text-[clamp(2.4rem,5vw,4rem)] text-foreground"
+              />
+              <p className="mt-3 max-w-[16rem] text-sm text-muted-foreground" aria-hidden>
+                {s.label}
+              </p>
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default About;
