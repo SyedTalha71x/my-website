@@ -4,18 +4,14 @@
  * =====================================================================
  *  Everything in the Work Experience section renders from this file.
  *
- *  ▸ To ADD a role:    copy the template near the bottom of the
- *                      `experiences` array (search for
- *                      "[ADD YOUR UPDATED WORK EXPERIENCE HERE]"),
- *                      uncomment it and fill it in.
+ *  ▸ To ADD a role:    copy the commented template at the bottom of
+ *                      the `experiences` array, uncomment it and
+ *                      fill it in.
  *  ▸ To EDIT a role:   change the fields of that object.
  *  ▸ To REMOVE a role: delete its object from the array.
  *
  *  Order = display order (put the most recent role first).
  *  Optional fields that you leave out are simply not shown.
- *
- *  When your real entries are in, set SHOW_EXPERIENCE_PLACEHOLDER to
- *  false (below) to hide the on-page placeholder card.
  * =====================================================================
  */
 
@@ -39,9 +35,6 @@ export type ExperienceEntry = {
   /** Optional headline numbers shown under the role */
   metrics?: { label: string; value: string }[];
 };
-
-/** Show the "add your updated experience" template card at the end of the timeline. */
-export const SHOW_EXPERIENCE_PLACEHOLDER = true;
 
 export const experiences: ExperienceEntry[] = [
   {
@@ -105,7 +98,7 @@ export const experiences: ExperienceEntry[] = [
   },
 
   // ===================================================================
-  // [ADD YOUR UPDATED WORK EXPERIENCE HERE]
+  // Template for a new role
   // -------------------------------------------------------------------
   // Copy this block, remove the leading "//", fill in your details and
   // save. It renders automatically in the timeline.
@@ -126,16 +119,4 @@ export const experiences: ExperienceEntry[] = [
   //   // metrics: [{ label: "Metric", value: "00%" }],   // optional
   // },
   // ===================================================================
-];
-
-/** Field labels shown in the on-page placeholder card (mirrors the template above). */
-export const experiencePlaceholderFields = [
-  "Company Name",
-  "Job Title / Position",
-  "Employment Type",
-  "Duration",
-  "Location",
-  "Description",
-  "Key Responsibilities",
-  "Technologies / Skills",
 ];
