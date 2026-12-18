@@ -49,7 +49,7 @@ export const about = {
   heading: "From backend to DevOps",
   /** The first paragraph is shown large and lights up as you scroll. */
   lede:
-    "My journey into tech started as a Backend Developer, where I spent 1.5 years building and maintaining distributed systems from high-frequency trading platforms to real-time broadcasting systems.",
+    "My journey into tech started as a Backend Developer, where I spent 2 years building and maintaining distributed systems from high-frequency trading platforms to real-time broadcasting systems.",
   paragraphs: [
     "Working on these large-scale applications gave me a deep appreciation for system architecture, but also opened my eyes to the challenges of deployment, scalability, and infrastructure management.",
     "That's when I discovered my true passion: DevOps and Cloud Computing. The idea of automating infrastructure, ensuring zero-downtime deployments, and building systems that could scale effortlessly fascinated me. I dove deep into AWS, containerization, and CI/CD pipelines, and haven't looked back since.",
@@ -68,7 +68,7 @@ export const highlights: Highlight[] = [
 
 /** Figures taken directly from the About text and project write-ups. */
 export const stats = [
-  { value: 1.5, decimals: 1, suffix: " yrs", label: "Building backend & distributed systems" },
+  { value: 2, decimals: 0, suffix: " yrs", label: "Building backend & distributed systems" },
   { value: 4, decimals: 0, suffix: "", label: "Production-grade infrastructure projects" },
   { value: 107, decimals: 0, suffix: "+", label: "AWS resources in a single Terraform stack" },
   { value: 3, decimals: 0, suffix: " min", prefix: "<", label: "Cross-region failover (RTO)" },

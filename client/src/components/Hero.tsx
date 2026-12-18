@@ -80,16 +80,9 @@ const Hero = () => {
       </motion.div>
 
       <div className="container-x relative flex flex-1 flex-col justify-center px-5 pb-10 pt-[calc(var(--nav-h)+2rem)] sm:px-8 lg:px-12">
-        <motion.div {...fadeUp(0.1)} className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.07] px-3.5 py-1.5 font-mono text-xs text-primary">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
-            Available for opportunities
-          </span>
-          <span className="font-mono text-xs text-muted-foreground">{profile.name}</span>
-        </motion.div>
+        <motion.p {...fadeUp(0.1)} className="mb-6 font-mono text-xs text-muted-foreground lg:mb-8">
+          {profile.name}
+        </motion.p>
 
         <motion.h1
           className="display text-[clamp(3.1rem,10.8vw,10.5rem)] text-foreground"

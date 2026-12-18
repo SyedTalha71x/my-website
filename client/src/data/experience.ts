@@ -45,20 +45,42 @@ export const SHOW_EXPERIENCE_PLACEHOLDER = true;
 
 export const experiences: ExperienceEntry[] = [
   {
-    company: "Duseca Software",
+    company: "eOcean",
     role: "DevOps Engineer",
-    duration: "Jan 2025 — Present",
+    duration: "Aug 2026 — Present",
+    location: "Karachi, On-site",
+    responsibilities: [
+      "Deployed and managed applications on on-premise infrastructure for enterprise clients, including the banking sector, ensuring high availability, security compliance, and 99.9% uptime.",
+      "Led AWS cost optimization and security hardening, cutting monthly cloud spend by 30% through right-sizing and removal of unused resources, and strengthening security posture with IAM least-privilege, security groups, and encryption best practices.",
+      "Managed production and staging deployments across AWS and GCP, keeping environments consistent and reducing deployment-related incidents by 40%.",
+      "Designed and set up CI/CD pipelines for microservices using GitLab CI and GitHub Actions, cutting release time from hours to minutes and increasing deployment frequency by 50%.",
+    ],
+    technologies: ["AWS", "GCP", "IAM", "GitLab CI", "GitHub Actions", "On-premise"],
+    metrics: [
+      { label: "Uptime", value: "99.9%" },
+      { label: "Cloud spend cut", value: "30%" },
+      { label: "Fewer deploy incidents", value: "40%" },
+      { label: "More frequent deploys", value: "50%" },
+    ],
+  },
+  {
+    // Formerly "Duseca Software"
+    company: "Infinit",
+    role: "DevOps Engineer",
+    duration: "Feb 2025 — Mar 2026",
     location: "Islamabad",
     responsibilities: [
-      "Configured Nginx as reverse proxy and managed SSL/TLS certificates for production servers",
-      "Managed Linux servers using cron jobs for automated log rotation and S3 archiving, eliminating storage overflow and ensuring backup compliance",
-      "Wrote Terraform scripts to provision cloud infrastructure on AWS, reducing manual effort by 60%",
-      "Automated CI/CD pipelines using GitHub Actions, reducing deployment time by 40%",
+      "Owned end-to-end CI/CD pipeline design and maintenance (GitHub Actions) for 3+ production applications, cutting deployment time 40% and enabling reliable, repeatable release cycles.",
+      "Monitored production system performance and led troubleshooting efforts, sustaining 99.9% uptime across services.",
+      "Partnered with senior engineers to automate AWS cloud infrastructure provisioning, improving deployment efficiency 30%.",
+      "Authored infrastructure documentation and runbooks that measurably shortened onboarding time for new team members.",
     ],
-    technologies: ["Nginx", "Linux", "AWS", "S3", "Terraform", "GitHub Actions"],
+    technologies: ["GitHub Actions", "AWS"],
     metrics: [
-      { label: "Manual effort reduced", value: "60%" },
-      { label: "Deployment time reduced", value: "40%" },
+      { label: "Production apps", value: "3+" },
+      { label: "Deployment time cut", value: "40%" },
+      { label: "Uptime", value: "99.9%" },
+      { label: "Deployment efficiency", value: "30%" },
     ],
   },
   {
